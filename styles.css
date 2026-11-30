@@ -627,21 +627,95 @@ body[data-mode="amor"] .letter-form textarea {
 .letter-card {
   display: grid;
   width: 100%;
-  grid-template-columns: 42px 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   border: 1px solid rgba(140, 108, 99, 0.12);
-  padding: 19px 21px;
+  padding: 10px 13px 10px 20px;
   color: var(--ink);
-  cursor: pointer;
   background: rgba(255, 253, 250, 0.73);
   text-align: left;
-  transition: background 180ms ease, transform 180ms ease;
+  transition: background 180ms ease, border-color 180ms ease;
 }
 
 .letter-card:hover {
-  transform: translateX(4px);
   background: #fffdfa;
+}
+
+.letter-open {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border: 0;
+  padding: 9px 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  text-align: left;
+}
+
+.letter-open:hover .letter-card-copy strong {
+  color: var(--rose-dark);
+}
+
+.letter-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.letter-action {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #64736a;
+  cursor: pointer;
+  background: transparent;
+  font-size: 19px;
+  line-height: 1;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.letter-action:hover {
+  border-color: #d7e4d9;
+  color: var(--rose-dark);
+  background: #edf4ed;
+}
+
+.letter-action-delete {
+  color: #a56c70;
+  font-size: 17px;
+}
+
+.letter-action-delete svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.letter-action-delete:hover {
+  border-color: #eed5d7;
+  color: #a23e48;
+  background: #fff0f0;
+}
+
+body[data-mode="amor"] .letter-action:hover {
+  border-color: #ead4e5;
+  background: #faedf6;
+}
+
+body[data-mode="amor"] .letter-action-delete:hover {
+  border-color: #f0d1d9;
+  background: #fff0f4;
 }
 
 .letter-icon {
@@ -862,6 +936,79 @@ body[data-mode="amor"] .letter-form textarea {
   color: var(--ink);
   background: var(--paper);
   box-shadow: 0 24px 90px rgba(31, 22, 20, 0.25);
+}
+
+.management-dialog {
+  width: min(570px, calc(100% - 34px));
+}
+
+.management-dialog h2 {
+  margin: 0 0 17px;
+  font-family: var(--serif);
+  font-size: clamp(29px, 5vw, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.management-dialog .letter-form {
+  margin-top: 20px;
+}
+
+.management-dialog .dialog-copy {
+  margin: 0 0 18px;
+}
+
+.dialog-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #554946;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dialog-input {
+  width: 100%;
+  border: 1px solid #e2d6d0;
+  border-radius: 2px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: #fffdfa;
+  font: inherit;
+  font-size: 12px;
+}
+
+.dialog-input:focus {
+  border-color: #bf8987;
+  box-shadow: 0 0 0 3px rgba(189, 119, 121, 0.1);
+  outline: 0;
+}
+
+.button-cancel {
+  border: 1px solid #e2d6d0;
+  color: #665a57;
+  background: transparent;
+}
+
+.button-cancel:hover {
+  background: #f7f1ed;
+}
+
+.button-danger {
+  color: #fff;
+  background: #a34f57;
+}
+
+.button-danger:hover {
+  background: #843d45;
+}
+
+body[data-mode="amor"] .dialog-input {
+  border-color: #ead7e7;
+  background: #fffaff;
+}
+
+body[data-mode="amor"] .button-cancel {
+  border-color: #ead7e7;
 }
 
 .letter-dialog::backdrop,
@@ -1108,9 +1255,28 @@ body[data-mode="amor"] .letter-form textarea {
   }
 
   .letter-card {
-    grid-template-columns: 36px 1fr auto;
-    gap: 11px;
-    padding: 15px 13px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .letter-open {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+
+  .letter-actions {
+    gap: 0;
+  }
+
+  .letter-action {
+    width: 29px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .letter-action-delete {
+    font-size: 15px;
   }
 
   .letter-icon {

@@ -16,7 +16,8 @@ const memories = [
   { image: "IMG/foto_5.jpeg", title: "Un pedacito de nosotros", detail: "Para volver a este día" }
 ];
 
-const storageKey = "un-lugar-para-nosotros.cartas.v1";
+const storageKey = "un-lugar-para-nosotros.cartas.v2";
+const legacyStorageKey = "un-lugar-para-nosotros.cartas.v1";
 const whatsappNumber = "524793457847";
 const form = document.getElementById("letter-form");
 const formStatus = document.getElementById("form-status");
@@ -43,32 +44,46 @@ function showStatus(message, isError = false) {
   formStatus.classList.toggle("is-error", isError);
 }
 
-function readSavedLetters() {
+function isLetter(letter) {
+  return letter &&
+    typeof letter.id === "string" &&
+    typeof letter.title === "string" &&
+    typeof letter.message === "string" &&
+    typeof letter.signature === "string" &&
+    typeof letter.createdAt === "string";
+}
+
+function readLetterList(key) {
+  const stored = window.localStorage.getItem(key);
+  if (stored === null) return null;
+
+  const parsed = JSON.parse(stored);
+  if (!Array.isArray(parsed)) {
+    throw new TypeError("El contenido guardado no es una lista de cartas.");
+  }
+  return parsed.filter(isLetter);
+}
+
+function readLetters() {
   try {
-    const stored = window.localStorage.getItem(storageKey);
-    if (!stored) return [];
+    const storedLetters = readLetterList(storageKey);
+    if (storedLetters !== null) return storedLetters;
 
-    const parsed = JSON.parse(stored);
-    if (!Array.isArray(parsed)) {
-      throw new TypeError("El contenido guardado no es una lista de cartas.");
-    }
-
-    return parsed.filter((letter) =>
-      letter &&
-      typeof letter.id === "string" &&
-      typeof letter.title === "string" &&
-      typeof letter.message === "string" &&
-      typeof letter.signature === "string" &&
-      typeof letter.createdAt === "string"
-    );
+    const previousLetters = readLetterList(legacyStorageKey) || [];
+    return [...previousLetters, ...initialLetters];
   } catch (error) {
     console.error("No se pudieron leer las cartas guardadas en este navegador.", error);
     showStatus("No se pudieron cargar las cartas guardadas en este navegador.", true);
-    return [];
+    return [...initialLetters];
   }
 }
 
-let savedLetters = readSavedLetters();
+let letters = readLetters();
+
+function persistLetters(updatedLetters) {
+  window.localStorage.setItem(storageKey, JSON.stringify(updatedLetters));
+  letters = updatedLetters;
+}
 
 function createMemoryCard(memory, index) {
   const article = document.createElement("article");
@@ -122,10 +137,14 @@ function openLetter(letter) {
 }
 
 function createLetterCard(letter) {
-  const button = document.createElement("button");
-  button.className = "letter-card";
-  button.type = "button";
-  button.addEventListener("click", () => openLetter(letter));
+  const article = document.createElement("article");
+  article.className = "letter-card";
+
+  const openButton = document.createElement("button");
+  openButton.className = "letter-open";
+  openButton.type = "button";
+  openButton.setAttribute("aria-label", `Leer carta: ${letter.title}`);
+  openButton.addEventListener("click", () => openLetter(letter));
 
   const icon = document.createElement("span");
   icon.className = "letter-icon";
@@ -148,13 +167,34 @@ function createLetterCard(letter) {
   arrow.className = "letter-arrow";
   arrow.setAttribute("aria-hidden", "true");
   arrow.textContent = "↗";
-  button.append(icon, copy, arrow);
-  return button;
+  openButton.append(icon, copy, arrow);
+
+  const actions = document.createElement("div");
+  actions.className = "letter-actions";
+
+  const editButton = document.createElement("button");
+  editButton.className = "letter-action letter-action-edit";
+  editButton.type = "button";
+  editButton.setAttribute("aria-label", `Editar carta: ${letter.title}`);
+  editButton.title = "Editar carta";
+  editButton.textContent = "✎";
+  editButton.addEventListener("click", () => openEditDialog(letter));
+
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "letter-action letter-action-delete";
+  deleteButton.type = "button";
+  deleteButton.setAttribute("aria-label", `Eliminar carta: ${letter.title}`);
+  deleteButton.title = "Eliminar carta";
+  deleteButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v7m4-7v7"/></svg>';
+  deleteButton.addEventListener("click", () => openDeleteDialog(letter));
+
+  actions.append(editButton, deleteButton);
+  article.append(openButton, actions);
+  return article;
 }
 
 function renderLetters() {
   const list = document.getElementById("letter-list");
-  const letters = [...savedLetters, ...initialLetters];
   list.replaceChildren(...letters.map(createLetterCard));
   document.getElementById("letter-count").textContent = String(letters.length);
   document.getElementById("letter-count-label").textContent =
@@ -196,11 +236,8 @@ form.addEventListener("submit", (event) => {
     ...values,
     createdAt: new Date().toISOString()
   };
-  const updatedLetters = [letter, ...savedLetters];
-
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(updatedLetters));
-    savedLetters = updatedLetters;
+    persistLetters([letter, ...letters]);
     renderLetters();
     form.reset();
     messageCount.textContent = "0 / 2000";
@@ -208,6 +245,117 @@ form.addEventListener("submit", (event) => {
   } catch (error) {
     console.error("No se pudo guardar la carta en este navegador.", error);
     showStatus("No se pudo guardar la carta. Revisa el espacio disponible en este navegador.", true);
+  }
+});
+
+const editDialog = document.getElementById("edit-letter-dialog");
+const editForm = document.getElementById("edit-letter-form");
+const editStatus = document.getElementById("edit-status");
+const deleteDialog = document.getElementById("delete-letter-dialog");
+const deleteNameStep = document.getElementById("delete-name-step");
+const deleteConfirmStep = document.getElementById("delete-confirm-step");
+const deleteNameInput = document.getElementById("delete-letter-name");
+const deleteStatus = document.getElementById("delete-status");
+let editingLetterId = null;
+let deletingLetterId = null;
+
+function openEditDialog(letter) {
+  editingLetterId = letter.id;
+  editForm.elements.title.value = letter.title;
+  editForm.elements.message.value = letter.message;
+  editForm.elements.signature.value = letter.signature;
+  editStatus.textContent = "";
+  editStatus.classList.remove("is-error");
+  editDialog.showModal();
+  editForm.elements.title.focus();
+}
+
+editForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!editForm.reportValidity()) return;
+
+  const editedLetter = letters.find((letter) => letter.id === editingLetterId);
+  if (!editedLetter) {
+    editStatus.textContent = "No se encontró esa carta. Cierra y vuelve a intentarlo.";
+    editStatus.classList.add("is-error");
+    return;
+  }
+
+  const updatedLetter = {
+    ...editedLetter,
+    title: editForm.elements.title.value.trim(),
+    message: editForm.elements.message.value.trim(),
+    signature: editForm.elements.signature.value.trim()
+  };
+  const updatedLetters = letters.map((letter) =>
+    letter.id === editingLetterId ? updatedLetter : letter
+  );
+
+  try {
+    persistLetters(updatedLetters);
+    renderLetters();
+    editDialog.close();
+    showStatus("La carta se actualizó correctamente.");
+  } catch (error) {
+    console.error("No se pudo guardar la carta editada.", error);
+    editStatus.textContent = "No se pudo guardar el cambio. Revisa el espacio disponible en este navegador.";
+    editStatus.classList.add("is-error");
+  }
+});
+
+function openDeleteDialog(letter) {
+  deletingLetterId = letter.id;
+  deleteNameInput.value = "";
+  deleteNameInput.dataset.expectedTitle = letter.title;
+  deleteStatus.textContent = "";
+  deleteStatus.classList.remove("is-error");
+  deleteNameStep.hidden = false;
+  deleteConfirmStep.hidden = true;
+  deleteDialog.showModal();
+  deleteNameInput.focus();
+}
+
+document.getElementById("verify-delete-name").addEventListener("click", () => {
+  const expectedTitle = deleteNameInput.dataset.expectedTitle || "";
+  if (deleteNameInput.value.trim().toLocaleLowerCase() !== expectedTitle.trim().toLocaleLowerCase()) {
+    deleteStatus.textContent = "El título no coincide. Escríbelo tal como aparece en la carta.";
+    deleteStatus.classList.add("is-error");
+    deleteNameInput.focus();
+    return;
+  }
+
+  const letter = letters.find((item) => item.id === deletingLetterId);
+  if (!letter) {
+    deleteStatus.textContent = "No se encontró esa carta. Cierra y vuelve a intentarlo.";
+    deleteStatus.classList.add("is-error");
+    return;
+  }
+
+  deleteStatus.textContent = "";
+  deleteStatus.classList.remove("is-error");
+  document.getElementById("delete-confirm-title").textContent = letter.title;
+  deleteNameStep.hidden = true;
+  deleteConfirmStep.hidden = false;
+});
+
+document.getElementById("confirm-delete-letter").addEventListener("click", () => {
+  const updatedLetters = letters.filter((letter) => letter.id !== deletingLetterId);
+  if (updatedLetters.length === letters.length) {
+    deleteStatus.textContent = "No se encontró esa carta. Cierra y vuelve a intentarlo.";
+    deleteStatus.classList.add("is-error");
+    return;
+  }
+
+  try {
+    persistLetters(updatedLetters);
+    renderLetters();
+    deleteDialog.close();
+    showStatus("La carta se eliminó.");
+    deletingLetterId = null;
+  } catch (error) {
+    console.error("No se pudo eliminar la carta.", error);
+    deleteStatus.textContent = "No se pudo guardar el cambio. Revisa el espacio disponible en este navegador.";
+    deleteStatus.classList.add("is-error");
   }
 });
 

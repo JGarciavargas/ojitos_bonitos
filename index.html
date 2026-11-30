@@ -125,6 +125,48 @@
     <p class="dialog-signature" id="dialog-signature"></p>
   </dialog>
 
+  <dialog class="letter-dialog management-dialog" id="edit-letter-dialog" aria-labelledby="edit-dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar edición">×</button>
+    <p class="eyebrow">un pequeño cambio</p>
+    <h2 id="edit-dialog-title">Editar carta</h2>
+    <form class="letter-form" id="edit-letter-form">
+      <label for="edit-letter-title">Título <span aria-hidden="true">*</span></label>
+      <input id="edit-letter-title" name="title" type="text" maxlength="80" required>
+      <label for="edit-letter-message">Tu carta <span aria-hidden="true">*</span></label>
+      <textarea id="edit-letter-message" name="message" rows="6" maxlength="2000" required></textarea>
+      <label for="edit-letter-signature">Tu nombre <span class="optional">(opcional)</span></label>
+      <input id="edit-letter-signature" name="signature" type="text" maxlength="60">
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">Guardar cambios</button>
+        <button class="button button-cancel" type="button" data-close-dialog>Cancelar</button>
+      </div>
+      <p class="form-status" id="edit-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog class="letter-dialog management-dialog" id="delete-letter-dialog" aria-labelledby="delete-dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Cancelar eliminación">×</button>
+    <p class="eyebrow">gestionar nuestras cartas</p>
+    <h2 id="delete-dialog-title">Eliminar una carta</h2>
+    <div id="delete-name-step">
+      <p class="dialog-copy">Para continuar, escribe el título exacto de la carta que quieres eliminar.</p>
+      <label class="dialog-label" for="delete-letter-name">Título de la carta</label>
+      <input class="dialog-input" id="delete-letter-name" type="text" autocomplete="off">
+      <div class="form-actions">
+        <button class="button button-danger" type="button" id="verify-delete-name">Continuar</button>
+        <button class="button button-cancel" type="button" data-close-dialog>Cancelar</button>
+      </div>
+    </div>
+    <div id="delete-confirm-step" hidden>
+      <p class="dialog-copy">Vas a eliminar <strong id="delete-confirm-title"></strong>. Esta acción no se puede deshacer. ¿Estás seguro?</p>
+      <div class="form-actions">
+        <button class="button button-danger" type="button" id="confirm-delete-letter">Sí, eliminar carta</button>
+        <button class="button button-cancel" type="button" data-close-dialog>Cancelar</button>
+      </div>
+    </div>
+    <p class="form-status" id="delete-status" role="status" aria-live="polite"></p>
+  </dialog>
+
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Fotografía ampliada">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar fotografía">×</button>
     <img id="photo-dialog-image" src="IMG/z_default_image.jpeg" alt="">
