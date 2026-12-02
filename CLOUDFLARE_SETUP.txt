@@ -1,0 +1,70 @@
+PUBLICAR EL SITIO
+=================
+
+El sitio se publica en un Cloudflare Worker con una dirección *.workers.dev.
+La página y sus recursos quedan abiertos para cualquier persona que tenga la
+dirección: ya no hay inicio de sesión ni contraseña. No publiques información
+privada en las cartas o fotografías.
+
+QUÉ NECESITAS
+-------------
+1. Una cuenta de Cloudflare.
+2. Node.js instalado.
+3. La carpeta completa de este proyecto.
+
+PUBLICAR
+--------
+Abre PowerShell en la carpeta principal del proyecto y ejecuta:
+
+1. Inicia sesión en Cloudflare:
+
+   npx.cmd wrangler login
+
+2. Publica el sitio:
+
+   npx.cmd wrangler deploy
+
+Cloudflare mostrará una URL parecida a
+https://ojitos-bonitos.<tu-cuenta>.workers.dev. Cualquier visitante podrá
+abrirla, ver las fotos y leer las cartas.
+
+Para probar localmente antes de publicar:
+
+   npx.cmd wrangler dev
+
+FONDO Y CARTAS
+--------------
+El fondo blanco es el modo normal. Al elegir “Modo amor” aparece el corazón
+binario animado con un ligero desenfoque detrás del contenido.
+
+Las cartas visibles están definidas en el arreglo initialLetters al inicio de
+script.js. Para agregar o editar una carta, cambia ese arreglo y vuelve a
+publicar. Cada carta usa este formato:
+
+  {
+    id: "carta-2026-11-29-recuerdo",
+    title: "Un día para recordar",
+    message: "Escribe aquí la carta. Usa \\n para saltos de línea.",
+    signature: "Nombre",
+    createdAt: "2026-11-29T12:00:00.000Z"
+  }
+
+Usa un id distinto para cada carta. El formulario no guarda cartas en el
+navegador ni las publica automáticamente. Al enviar por correo se abre un
+borrador que el remitente debe enviar; también se puede compartir por
+WhatsApp.
+
+El correo del administrador está en la constante adminEmail de script.js y
+es visible para cualquier visitante.
+
+LIMPIAR LA CONFIGURACIÓN ANTERIOR
+---------------------------------
+El proyecto ya no usa D1 ni secretos de autenticación. Si antes configuraste
+LOGIN_CREDENTIALS y SESSION_SECRET en Cloudflare, puedes eliminarlos desde
+PowerShell:
+
+   npx.cmd wrangler secret delete LOGIN_CREDENTIALS
+   npx.cmd wrangler secret delete SESSION_SECRET
+
+Si existe una base D1 de una versión anterior, elimínala desde Cloudflare
+solo después de confirmar que ningún otro proyecto la usa.

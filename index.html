@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f2ed">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Un pequeño rincón para guardar nuestros recuerdos y palabras favoritas.">
-  <title>Un lugar para nosotros</title>
+  <title>diana y alexito</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="binary-heart.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body data-mode="normal">
+  <canvas id="binary-heart-bg" aria-hidden="true"></canvas>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Un lugar para nosotros, inicio">
       <span class="brand-heart" aria-hidden="true">♥</span>
@@ -17,38 +19,38 @@
     </a>
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
-      <a href="#galeria">Galería</a>
-      <a href="#cartas">Cartas</a>
+      <a href="#galeria">Fotitos</a>
+      <a href="#cartas">Cartitas</a>
     </nav>
     <div class="mode-switch" role="group" aria-label="Estilo de la página">
       <button class="mode-button is-active" type="button" data-mode-choice="normal" aria-pressed="true">Modo normal</button>
-      <button class="mode-button" type="button" data-mode-choice="amor" aria-pressed="false">Modo amor <span aria-hidden="true">♥</span></button>
+      <button class="mode-button" type="button" data-mode-choice="amor" aria-pressed="false">Modo caliño <span aria-hidden="true">♥</span></button>
     </div>
   </header>
 
   <main>
     <section class="hero page-width" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">✦</span> nuestro pequeño universo</p>
-        <h1 id="hero-title">Los mejores recuerdos<br>siempre son <em>contigo.</em></h1>
-        <p class="hero-intro">Un espacio para volver a nuestros momentos, guardar palabras bonitas y recordarnos cuánto nos queremos.</p>
-        <a class="button button-primary" href="#galeria">Ver nuestros recuerdos <span aria-hidden="true">↗</span></a>
-        <p class="hero-note"><span aria-hidden="true">♡</span> Hecho con cariño, para nosotros.</p>
+        <p class="eyebrow"><span aria-hidden="true">✦</span> nuestro propio universo</p>
+        <h1 id="hero-title">Los mejores recuerdos<br>siempre son <em>contigo</em></h1>
+        <p class="hero-intro">mi corazon, cree este lugar como prueba de nuestro amor, aqui puedo ponerte cartas y tu puedes enviarme alguna, te amo mucho mi niña de ojos lindos</p>
+        <a class="button button-primary" href="#galeria">toca aqui para ver nuestras fotos <span aria-hidden="true">↗</span></a>
+        <p class="hero-note"><span aria-hidden="true">♡</span> Hecho con cariño, para ti y para mi</p>
         <div class="love-flower" role="img" aria-label="Flor decorativa formada con palabras de amor">
           <span class="flower-word flower-top">amor</span>
-          <span class="flower-word flower-upper-left">contigo</span>
-          <span class="flower-word flower-upper-right">siempre</span>
-          <span class="flower-word flower-lower-left">bonito</span>
+          <span class="flower-word flower-upper-left">teamo</span>
+          <span class="flower-word flower-upper-right">mi niña</span>
+          <span class="flower-word flower-lower-left">ojitos lindos</span>
           <span class="flower-word flower-lower-right">juntos</span>
           <span class="flower-word flower-bottom">mi cielo</span>
           <span class="flower-center" aria-hidden="true">♥</span>
           <span class="flower-leaf flower-leaf-left">cariño</span>
-          <span class="flower-leaf flower-leaf-right">alegría</span>
+          <span class="flower-leaf flower-leaf-right">corazon</span>
         </div>
       </div>
       <figure class="hero-photo">
         <img src="IMG/z_default_image.jpeg" alt="Un recuerdo especial para los dos">
-        <figcaption><span aria-hidden="true">✧</span> nuestro rincón favorito</figcaption>
+        <figcaption><span aria-hidden="true">✧</span> nuestra primera fotito</figcaption>
       </figure>
       <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
       <span class="hero-sparkle sparkle-two" aria-hidden="true">♡</span>
@@ -68,10 +70,10 @@
     <section class="letters-section" id="cartas" aria-labelledby="letters-title">
       <div class="letters-inner page-width">
         <div class="letters-heading">
-          <p class="eyebrow">para leer cuando quieras</p>
-          <h2 id="letters-title">Palabras que<br><em>se quedan.</em></h2>
-          <p>Unas líneas para esos días en que hace falta sentirnos cerquita, aunque estemos lejos.</p>
-          <div class="letter-count"><span id="letter-count">0</span> <span id="letter-count-label">cartas guardadas aquí</span></div>
+          <p class="eyebrow">lee cuando me extrañes</p>
+          <h2 id="letters-title">cartitas que<br><em> duran</em></h2>
+          <p>Para esos días que sientas miedo a que te deje de amar, siempre podras leer nuestras cartas</p>
+          <div class="letter-count"><span id="letter-count">0</span> <span id="letter-count-label">cartas para leer</span></div>
         </div>
 
         <div class="letter-list-wrap">
@@ -82,29 +84,28 @@
 
     <section class="write-section page-width" aria-labelledby="write-title">
       <div class="write-intro">
-        <p class="eyebrow">un mensaje desde el corazón</p>
-        <h2 id="write-title">¿Tienes algo<br>bonito que decir?</h2>
-        <p>Escribe una carta para guardarla en este navegador o mándamela por WhatsApp.</p>
-        <p class="privacy-note"><span aria-hidden="true">ⓘ</span> Las cartas guardadas desde aquí solo se quedan en este dispositivo. No se publican ni se sincronizan entre celulares.</p>
+        <p class="eyebrow">mensajero del amor</p>
+        <h2 id="write-title">¿Tienes algo<br>que decir mi cielo?</h2>
+        <p>mandame tu cartita por correo si quieres que la ponga aqui o enviala por whatsapp si es algo que quieres que solo vea una vez</p>
+        <p class="privacy-note"><span aria-hidden="true">ⓘ</span>por si acaso avisame si crees que no me llego la cartita jsjs te amo</p>
       </div>
 
       <form class="letter-form" id="letter-form">
         <label for="letter-subject">Título <span aria-hidden="true">*</span></label>
-        <input id="letter-subject" name="title" type="text" maxlength="80" placeholder="Por ejemplo: Un día para recordar" required>
+        <input id="letter-subject" name="title" type="text" maxlength="80" placeholder="Por ejemplo: teamo pinche negro cafe" required>
 
-        <label for="letter-message">Tu carta <span aria-hidden="true">*</span></label>
-        <textarea id="letter-message" name="message" rows="6" maxlength="2000" placeholder="Escribe aquí lo que tienes en el corazón..." required></textarea>
-        <div class="form-meta"><span>Solo las palabras que quieras compartir.</span><span id="message-count">0 / 2000</span></div>
+        <label for="letter-message">Tu cartita pro <span aria-hidden="true">*</span></label>
+        <textarea id="letter-message" name="message" rows="6" maxlength="2000" placeholder="Escribe aquí lo que quieres decir..." required></textarea>
+        <div class="form-meta"><span>Solo las palabras que quieras compartir</span><span id="message-count">0 / 2000</span></div>
 
-        <label for="letter-signature">Tu nombre <span class="optional">(opcional)</span></label>
+        <label for="letter-signature">Tu nombre <span class="optional">(teamominiña)</span></label>
         <input id="letter-signature" name="signature" type="text" maxlength="60" placeholder="¿Quién la escribe?">
 
         <div class="form-actions">
-          <button class="button button-primary" id="save-letter-button" type="submit">Guardar aquí <span aria-hidden="true">♡</span></button>
-          <button class="button button-cancel-edit" id="cancel-edit" type="button" hidden>Cancelar edición</button>
+          <button class="button button-primary" type="button" id="send-email">Enviar por correo</button>
           <button class="button button-whatsapp" type="button" id="send-whatsapp">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.34.15 11.92c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.19-1.24-6.19-3.49-8.43ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.49 4.47-9.96 9.97-9.96a9.9 9.9 0 0 1 7.05 2.92 9.9 9.9 0 0 1 2.91 7.06c0 5.5-4.47 9.96-10.05 9.96Zm5.47-7.46c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.78-1.68-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.08 2.89 1.23 3.09c.15.2 2.12 3.23 5.13 4.53.72.31 1.28.5 1.72.64.73.23 1.39.2 1.91.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
-            Enviar por WhatsApp
+            Enviar por la mente (WhatsApp)
           </button>
         </div>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -114,32 +115,16 @@
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="#inicio"><span class="brand-heart" aria-hidden="true">♥</span> un lugar para nosotros</a>
-    <p>Hecho con amor, para volver siempre.</p>
+    <p>Hecho con amor para volver siempre que necesites</p>
     <a class="back-to-top" href="#inicio">Volver arriba ↑</a>
   </footer>
 
   <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="dialog-title">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar carta">×</button>
-    <p class="eyebrow">una carta para nosotros</p>
+    <p class="eyebrow">primer carta para mi ojitos lindos</p>
     <h2 id="dialog-title"></h2>
     <div class="dialog-copy" id="dialog-copy"></div>
     <p class="dialog-signature" id="dialog-signature"></p>
-  </dialog>
-
-  <dialog class="delete-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
-    <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar confirmación">×</button>
-    <p class="eyebrow">esta acción no se puede deshacer</p>
-    <h2 id="delete-dialog-title">¿Seguro que quieres eliminar esta carta?</h2>
-    <p class="delete-warning">Escribe el título exacto para identificar la carta que quieres borrar.</p>
-    <label class="delete-label" for="delete-title-confirmation">Nombre de la carta</label>
-    <input class="delete-input" id="delete-title-confirmation" type="text" autocomplete="off" placeholder="Escribe el título exacto">
-    <p class="delete-target-title" id="delete-target-title"></p>
-    <p class="delete-final-warning" id="delete-final-warning" hidden>Último aviso: esta carta se eliminará definitivamente de este navegador. ¿Seguro que quieres continuar?</p>
-    <p class="delete-status" id="delete-status" role="status" aria-live="polite"></p>
-    <div class="delete-actions">
-      <button class="button button-cancel-edit" id="cancel-delete" type="button">Conservar carta</button>
-      <button class="button button-danger" id="confirm-delete" type="button" disabled>Sí, eliminar definitivamente</button>
-    </div>
   </dialog>
 
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Fotografía ampliada">
