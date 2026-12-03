@@ -12,6 +12,10 @@
 </head>
 <body data-mode="normal">
   <canvas id="binary-heart-bg" aria-hidden="true"></canvas>
+  <aside class="anniversary-countdown" aria-label="Cuenta regresiva para nuestro siguiente mes juntos">
+    <span class="anniversary-countdown-heart" aria-hidden="true">♥</span>
+    <span id="anniversary-countdown" role="status" aria-live="polite" aria-atomic="true"></span>
+  </aside>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Un lugar para nosotros, inicio">
       <span class="brand-heart" aria-hidden="true">♥</span>
@@ -49,7 +53,7 @@
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="IMG/z_default_image.jpeg" alt="Un recuerdo especial para los dos">
+        <img src="IMG/z_default_image.jpeg" alt="Un recuerdo especial para los dos" fetchpriority="high" decoding="async">
         <figcaption><span aria-hidden="true">✧</span> nuestra primera fotito</figcaption>
       </figure>
       <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
@@ -119,6 +123,13 @@
     <a class="back-to-top" href="#inicio">Volver arriba ↑</a>
   </footer>
 
+  <dialog class="anniversary-dialog" id="anniversary-dialog" aria-labelledby="anniversary-title">
+    <p class="anniversary-eyebrow">un mes más de nosotros</p>
+    <h2 id="anniversary-title">Es hoy, es hoy</h2>
+    <p class="anniversary-message">mi niña hooooy cumplimos un meees, no creas que se me ha olvidado. Revisa las cartas; estoy seguro de que hay alguna que te está esperando.</p>
+    <a class="anniversary-action" id="anniversary-letters-link" href="#cartas">Ir a cartas a ver <span aria-hidden="true">↗</span></a>
+  </dialog>
+
   <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="dialog-title">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar carta">×</button>
     <p class="eyebrow">primer carta para mi ojitos lindos</p>
@@ -129,7 +140,7 @@
 
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Fotografía ampliada">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar fotografía">×</button>
-    <img id="photo-dialog-image" src="IMG/z_default_image.jpeg" alt="">
+    <img id="photo-dialog-image" alt="" decoding="async">
     <p id="photo-dialog-caption"></p>
   </dialog>
 </body>

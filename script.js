@@ -2,18 +2,18 @@ const initialLetters = [
   {
     id: "carta-inicial",
     title: "cada que estoy contigo, me siento en casa",
-    message: "Quería dejarte estas palabras para que puedas volver a ellas cuando quieras. Gracias por cada momento compartido, por las risas y por hacer que hasta los días sencillos se sientan especiales.\n\nOjalá este pequeño rincón nos recuerde todo lo bonito que seguimos construyendo, un recuerdo y una carta a la vez.",
+    message: "¿sabes algo? aveces me preguntaba que se sentia ser amado realmente por una persona, para mi era algo inconsevible algo incomprensible, pero eso cambio desde que te conoci, desde que comenze a hablar contigo sabia que queria estar contigo y no me arrepiento porque cada que estoy contigo me siento muy muy feliz.\n\nEspero de todo corazon estarte haciendo feliz, se que aveces no soy el mejor o perfecto como quisiera, pero algo puedo jurarte, hago lo que jamas hice por nadie.",
     signature: "Con todo mi caliño -Alex",
     createdAt: "2026-01-01T12:00:00.000Z"
   }
 ];
 
 const memories = [
-  { image: "IMG/foto_1.jpeg", title: "Un día bonito", detail: "De esos que queremos repetir" },
-  { image: "IMG/foto_2.jpeg", title: "Nuestro momento", detail: "Un recuerdo para guardar" },
-  { image: "IMG/foto_3.jpeg", title: "Juntos", detail: "Siempre se siente mejor" },
-  { image: "IMG/foto_4.jpeg", title: "Una sonrisa", detail: "De nuestras favoritas" },
-  { image: "IMG/foto_5.jpeg", title: "Un pedacito de nosotros", detail: "Para volver a este día" }
+  { image: "IMG/foto_1.jpeg", title: "mi dia favorito", detail: "De esos que quiero repetir" },
+  { image: "IMG/foto_2.jpeg", title: "Nuestra primera fiesta", detail: "no olvidare lo espontaneo que fue jaja" },
+  { image: "IMG/foto_3.jpeg", title: "el comienzo de todo", detail: "el dia que inicio todo" },
+  { image: "IMG/foto_4.jpeg", title: "ojos que ipnotizan", detail: "de mis favoritas" },
+  { image: "IMG/foto_5.jpeg", title: "un recuerdo especial", detail: "jaja las caras ame" }
 ];
 
 const whatsappNumber = "524793457847";
@@ -24,7 +24,12 @@ const messageInput = document.getElementById("letter-message");
 const messageCount = document.getElementById("message-count");
 const letterDialog = document.getElementById("letter-dialog");
 const photoDialog = document.getElementById("photo-dialog");
+const anniversaryDialog = document.getElementById("anniversary-dialog");
+const anniversaryCountdown = document.getElementById("anniversary-countdown");
+const anniversaryLettersLink = document.getElementById("anniversary-letters-link");
+const relationshipStartDate = new Date(2026, 10, 5);
 const fallbackImage = new URL("IMG/z_default_image.jpeg", document.baseURI).href;
+let promptedAnniversaryDate = "";
 
 document.querySelectorAll("[data-mode-choice]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -58,6 +63,7 @@ function createMemoryCard(memory, index) {
   image.src = memory.image;
   image.alt = memory.title;
   image.loading = "lazy";
+  image.decoding = "async";
   image.addEventListener("error", () => {
     if (image.src !== fallbackImage) image.src = fallbackImage;
   });
@@ -148,6 +154,58 @@ function getFormValues() {
   };
 }
 
+function getDateKey(date) {
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+}
+
+function getUtcDay(date) {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+}
+
+function updateAnniversaryStatus() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const isAnniversaryDay =
+    today.getTime() >= relationshipStartDate.getTime() &&
+    today.getDate() === relationshipStartDate.getDate();
+  let nextAnniversary = new Date(
+    today.getFullYear(),
+    today.getMonth() + (today.getDate() > relationshipStartDate.getDate() ? 1 : 0),
+    relationshipStartDate.getDate()
+  );
+
+  if (nextAnniversary.getTime() < relationshipStartDate.getTime()) {
+    nextAnniversary = new Date(relationshipStartDate);
+  }
+
+  const daysUntilAnniversary = getUtcDay(nextAnniversary) - getUtcDay(today);
+  anniversaryCountdown.textContent = isAnniversaryDay
+    ? "Es hoy"
+    : daysUntilAnniversary === 1
+      ? "Falta 1 día para nuestro siguiente mes"
+      : `Faltan ${daysUntilAnniversary} días para nuestro siguiente mes`;
+
+  const todayKey = getDateKey(today);
+  if (isAnniversaryDay && promptedAnniversaryDate !== todayKey) {
+    promptedAnniversaryDate = todayKey;
+    anniversaryDialog.showModal();
+  }
+}
+
+function scheduleAnniversaryStatusUpdate() {
+  const now = new Date();
+  const nextMidnight = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1
+  );
+
+  window.setTimeout(() => {
+    updateAnniversaryStatus();
+    scheduleAnniversaryStatusUpdate();
+  }, nextMidnight.getTime() - now.getTime() + 50);
+}
+
 document.getElementById("gallery-grid").append(...memories.map(createMemoryCard));
 renderLetters();
 
@@ -205,8 +263,13 @@ document.querySelectorAll("[data-close-dialog]").forEach((button) => {
   button.addEventListener("click", () => button.closest("dialog").close());
 });
 
-[letterDialog, photoDialog].forEach((dialog) => {
+[letterDialog, photoDialog, anniversaryDialog].forEach((dialog) => {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
 });
+
+anniversaryLettersLink.addEventListener("click", () => anniversaryDialog.close());
+
+updateAnniversaryStatus();
+scheduleAnniversaryStatusUpdate();

@@ -8,21 +8,23 @@ if (canvas && context) {
     fps: 15,
     heartScale: 0.34,
     whiteColor: "rgba(255, 255, 255, 0.18)",
-    redColor: "rgba(255, 26, 26, 0.62)",
-    redGlow: "rgba(255, 0, 0, 0.4)"
+    redColor: "rgba(255, 26, 26, 0.62)"
   };
+  const characterWidth = config.fontSize * 0.65;
+  const characterHeight = config.fontSize * 1.1;
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   let columns = 0;
   let rows = 0;
   let grid = [];
   let heartMask = [];
+  let pixelRatio = 1;
+  let viewportWidth = 0;
+  let viewportHeight = 0;
   let lastFrameTime = 0;
   let animationFrameId = 0;
   let gridInitialized = false;
 
   function isInsideHeart(column, row) {
-    const characterWidth = config.fontSize * 0.65;
-    const characterHeight = config.fontSize * 1.1;
     const scale = Math.min(columns * characterWidth, rows * characterHeight) * config.heartScale;
     const x = ((column - columns / 2) * characterWidth) / scale;
     const y = -((row - rows / 2) * characterHeight) / scale + 0.15;
@@ -31,17 +33,15 @@ if (canvas && context) {
   }
 
   function initializeGrid() {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    viewportWidth = window.innerWidth;
+    viewportHeight = window.innerHeight;
+    canvas.width = Math.round(viewportWidth * pixelRatio);
+    canvas.height = Math.round(viewportHeight * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    const characterWidth = config.fontSize * 0.65;
-    const characterHeight = config.fontSize * 1.1;
-    columns = Math.ceil(width / characterWidth);
-    rows = Math.ceil(height / characterHeight);
+    columns = Math.ceil(viewportWidth / characterWidth);
+    rows = Math.ceil(viewportHeight / characterHeight);
     grid = [];
     heartMask = [];
 
@@ -60,41 +60,39 @@ if (canvas && context) {
     draw();
   }
 
-  function draw() {
-    const width = canvas.width / Math.min(window.devicePixelRatio || 1, 1.5);
-    const height = canvas.height / Math.min(window.devicePixelRatio || 1, 1.5);
+  function drawCell(row, column) {
+    const x = column * characterWidth;
+    const y = row * characterHeight;
     context.fillStyle = "#050505";
-    context.fillRect(0, 0, width, height);
+    context.fillRect(x, y, characterWidth, characterHeight);
+    context.fillStyle = heartMask[row][column] ? config.redColor : config.whiteColor;
+    context.fillText(grid[row][column], x, y);
+  }
+
+  function draw() {
+    context.fillStyle = "#050505";
+    context.fillRect(0, 0, viewportWidth, viewportHeight);
     context.font = `bold ${config.fontSize}px "Courier New", Courier, monospace`;
     context.textBaseline = "top";
 
-    const characterWidth = config.fontSize * 0.65;
-    const characterHeight = config.fontSize * 1.1;
     for (let row = 0; row < rows; row += 1) {
       for (let column = 0; column < columns; column += 1) {
-        if (Math.random() < config.changeProbability) {
-          grid[row][column] = grid[row][column] === "1" ? "0" : "1";
-        }
-
-        if (heartMask[row][column]) {
-          context.fillStyle = config.redColor;
-          context.shadowColor = config.redGlow;
-          context.shadowBlur = 4;
-        } else {
-          context.fillStyle = config.whiteColor;
-          context.shadowBlur = 0;
-        }
-
-        context.fillText(grid[row][column], column * characterWidth, row * characterHeight);
+        drawCell(row, column);
       }
     }
-    context.shadowBlur = 0;
   }
 
   function animate(time) {
     if (time - lastFrameTime >= 1000 / config.fps) {
       lastFrameTime = time;
-      draw();
+      for (let row = 0; row < rows; row += 1) {
+        for (let column = 0; column < columns; column += 1) {
+          if (Math.random() < config.changeProbability) {
+            grid[row][column] = grid[row][column] === "1" ? "0" : "1";
+            drawCell(row, column);
+          }
+        }
+      }
     }
     animationFrameId = window.requestAnimationFrame(animate);
   }

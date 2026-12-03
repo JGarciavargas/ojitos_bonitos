@@ -51,19 +51,40 @@ body {
 #binary-heart-bg {
   position: fixed;
   z-index: -1;
-  inset: -4px;
+  inset: 0;
   display: block;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+}
+
+.anniversary-countdown {
+  position: fixed;
+  z-index: 6;
+  right: 22px;
+  bottom: 22px;
+  display: inline-flex;
+  max-width: calc(100vw - 24px);
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 139, 169, 0.42);
+  border-radius: 999px;
+  padding: 11px 16px;
+  color: #fff3f6;
+  background: linear-gradient(130deg, #17070d, #30101c);
+  box-shadow: 0 8px 28px rgba(106, 16, 43, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.anniversary-countdown-heart {
+  color: #ff668b;
+  font-size: 15px;
 }
 
 body[data-mode="amor"] {
   background: #050505;
-}
-
-body[data-mode="amor"] #binary-heart-bg {
-  filter: blur(1.5px);
 }
 
 button,
@@ -105,7 +126,6 @@ textarea:focus-visible {
   padding: 0 max(32px, calc((100vw - 1120px) / 2));
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
   background: color-mix(in srgb, var(--cream) 93%, transparent);
-  backdrop-filter: blur(14px);
 }
 
 .brand {
@@ -216,7 +236,6 @@ body[data-mode="amor"] .hero-copy {
   border-radius: 12px;
   padding: 24px;
   background: rgba(5, 5, 5, 0.58);
-  backdrop-filter: blur(2px);
 }
 
 .eyebrow {
@@ -708,8 +727,7 @@ body[data-mode="amor"] .letter-card:hover {
   text-align: left;
 }
 
-.letter-card-open:focus-visible,
-.letter-icon-button:focus-visible {
+.letter-card-open:focus-visible {
   outline-offset: 3px;
 }
 
@@ -756,65 +774,6 @@ body[data-mode="amor"] .letter-icon {
 .letter-arrow {
   color: var(--rose);
   font-size: 18px;
-}
-
-.letter-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.letter-icon-button {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  padding: 0;
-  color: var(--rose-dark);
-  cursor: pointer;
-  background: transparent;
-  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.letter-icon-button:hover {
-  border-color: color-mix(in srgb, var(--rose-dark) 17%, transparent);
-  background: color-mix(in srgb, var(--rose-pale) 65%, transparent);
-}
-
-.letter-icon-button svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
-}
-
-.letter-icon-button-danger {
-  color: #a44f59;
-}
-
-.letter-icon-button-danger:hover {
-  border-color: rgba(164, 79, 89, 0.2);
-  background: #fae9e9;
-}
-
-.empty-letters {
-  margin: 0;
-  border: 1px dashed #cdb9b0;
-  padding: 24px;
-  color: #796c68;
-  background: transparent;
-  font-size: 12px;
-  line-height: 1.8;
-  text-align: center;
-}
-
-body[data-mode="amor"] .empty-letters {
-  color: var(--muted);
 }
 
 .write-section {
@@ -935,16 +894,6 @@ body[data-mode="amor"] .empty-letters {
   background: #e2f0e4;
 }
 
-.button-email {
-  border: 1px solid #d5c9e2;
-  color: #66517b;
-  background: #f3eef8;
-}
-
-.button-email:hover {
-  background: #ebe2f3;
-}
-
 .button-whatsapp svg {
   width: 17px;
   height: 17px;
@@ -1010,7 +959,6 @@ body[data-mode="amor"] .site-footer > p {
 }
 
 .letter-dialog,
-.delete-dialog,
 .photo-dialog {
   position: fixed;
   width: min(570px, calc(100% - 34px));
@@ -1022,11 +970,94 @@ body[data-mode="amor"] .site-footer > p {
   box-shadow: 0 24px 90px rgba(31, 22, 20, 0.25);
 }
 
+.anniversary-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(520px, calc(100% - 32px));
+  max-height: min(80vh, 640px);
+  margin: auto;
+  border: 1px solid rgba(255, 133, 165, 0.4);
+  border-radius: 26px;
+  padding: clamp(30px, 7vw, 54px);
+  color: #fff1f4;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(233, 43, 92, 0.22), transparent 58%),
+    #13070d;
+  box-shadow: 0 28px 100px rgba(0, 0, 0, 0.58);
+  text-align: center;
+}
+
+.anniversary-dialog[open] {
+  animation: anniversary-arrive 260ms ease-out both;
+}
+
+.anniversary-dialog::backdrop {
+  background: rgba(5, 0, 4, 0.8);
+}
+
+.anniversary-eyebrow {
+  margin: 0 0 13px;
+  color: #ff8eaa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.anniversary-dialog h2 {
+  margin: 0 0 17px;
+  color: #ff7898;
+  font-family: var(--serif);
+  font-size: clamp(36px, 8vw, 54px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.anniversary-message {
+  max-width: 390px;
+  margin: 0 auto 27px;
+  color: #f5dce4;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.anniversary-action {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 226, 234, 0.28);
+  border-radius: 999px;
+  padding: 0 22px;
+  color: #fff;
+  background: linear-gradient(115deg, #dc234f, #f06491);
+  box-shadow: 0 8px 22px rgba(215, 34, 79, 0.22);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.anniversary-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 26px rgba(215, 34, 79, 0.32);
+}
+
+@keyframes anniversary-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .letter-dialog::backdrop,
-.delete-dialog::backdrop,
 .photo-dialog::backdrop {
   background: rgba(43, 34, 32, 0.55);
-  backdrop-filter: blur(5px);
 }
 
 .dialog-close {
@@ -1053,100 +1084,6 @@ body[data-mode="amor"] .site-footer > p {
 
 body[data-mode="amor"] .dialog-close {
   color: #eadde1;
-}
-
-.delete-dialog h2 {
-  max-width: 430px;
-  margin: 0 0 14px;
-  font-family: var(--serif);
-  font-size: clamp(26px, 5vw, 35px);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.delete-warning {
-  margin: 0 0 20px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.delete-label {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.delete-input {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  padding: 12px;
-  color: var(--ink);
-  background: var(--paper);
-  font-size: 12px;
-}
-
-.delete-target-title {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-size: 13px;
-  font-style: italic;
-  overflow-wrap: anywhere;
-}
-
-.delete-final-warning {
-  margin: 13px 0 0;
-  border-left: 3px solid #a34343;
-  padding: 10px 12px;
-  color: #873636;
-  background: #fae9e9;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.7;
-}
-
-.delete-status {
-  min-height: 18px;
-  margin: 9px 0 0;
-  color: #a34343;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.delete-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.button-cancel-edit {
-  border: 1px solid var(--line);
-  color: var(--muted);
-  background: transparent;
-}
-
-.button-cancel-edit:hover {
-  background: color-mix(in srgb, var(--rose-pale) 45%, transparent);
-}
-
-.button-danger {
-  color: #fff;
-  background: #a34343;
-}
-
-.button-danger:hover:not(:disabled) {
-  background: #873636;
-}
-
-.button-danger:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
 }
 
 .dialog-copy {
@@ -1331,6 +1268,15 @@ body[data-mode="amor"] .photo-dialog p {
   .site-footer > p {
     display: none;
   }
+
+  .anniversary-countdown {
+    right: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 14px;
+    justify-content: center;
+    padding: 10px 12px;
+    text-align: center;
+  }
 }
 
 @media (max-width: 420px) {
@@ -1387,15 +1333,6 @@ body[data-mode="amor"] .photo-dialog p {
     display: none;
   }
 
-  .letter-card-actions {
-    gap: 1px;
-  }
-
-  .letter-icon-button {
-    width: 30px;
-    height: 30px;
-  }
-
   .letter-icon {
     width: 35px;
     height: 35px;
@@ -1408,6 +1345,11 @@ body[data-mode="amor"] .photo-dialog p {
   .form-actions .button {
     width: 100%;
   }
+
+  .anniversary-dialog {
+    border-radius: 22px;
+    padding: 32px 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1416,5 +1358,9 @@ body[data-mode="amor"] .photo-dialog p {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .anniversary-dialog[open] {
+    animation: none;
   }
 }
