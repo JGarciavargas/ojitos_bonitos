@@ -11,11 +11,14 @@
   <script src="script.js" defer></script>
 </head>
 <body data-mode="normal">
+  <!-- Fondo animado: el lienzo solo aparece en el modo amor. -->
   <canvas id="binary-heart-bg" aria-hidden="true"></canvas>
+  <!-- Contador del aniversario: permanece visible mientras se recorre la página. -->
   <aside class="anniversary-countdown" aria-label="Cuenta regresiva para nuestro siguiente mes juntos">
     <span class="anniversary-countdown-heart" aria-hidden="true">♥</span>
     <span id="anniversary-countdown" role="status" aria-live="polite" aria-atomic="true"></span>
   </aside>
+  <!-- Navegación principal: accesos a las secciones y al selector de tema. -->
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Un lugar para nosotros, inicio">
       <span class="brand-heart" aria-hidden="true">♥</span>
@@ -32,7 +35,9 @@
     </div>
   </header>
 
+  <!-- Contenido del sitio: portada, galería, cartas y formulario. -->
   <main>
+    <!-- Portada: mensaje principal y fotografía destacada. -->
     <section class="hero page-width" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true">✦</span> nuestro propio universo</p>
@@ -60,6 +65,7 @@
       <span class="hero-sparkle sparkle-two" aria-hidden="true">♡</span>
     </section>
 
+    <!-- Galería: recuerdos que se amplían al seleccionarlos. -->
     <section class="gallery-section page-width" id="galeria" aria-labelledby="gallery-title">
       <div class="section-heading">
         <div>
@@ -71,6 +77,7 @@
       <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
     </section>
 
+    <!-- Cartas publicadas: lista de mensajes disponibles para leer. -->
     <section class="letters-section" id="cartas" aria-labelledby="letters-title">
       <div class="letters-inner page-width">
         <div class="letters-heading">
@@ -86,6 +93,7 @@
       </div>
     </section>
 
+    <!-- Envío de cartas: formulario para preparar un correo o mensaje de WhatsApp. -->
     <section class="write-section page-width" aria-labelledby="write-title">
       <div class="write-intro">
         <p class="eyebrow">mensajero del amor</p>
@@ -117,12 +125,14 @@
     </section>
   </main>
 
+  <!-- Pie de página: marca del sitio y enlaces de regreso. -->
   <footer class="site-footer">
     <a class="brand footer-brand" href="#inicio"><span class="brand-heart" aria-hidden="true">♥</span> un lugar para nosotros</a>
     <p>Hecho con amor para volver siempre que necesites</p>
     <a class="back-to-top" href="#inicio">Volver arriba ↑</a>
   </footer>
 
+  <!-- Aviso mensual: la fecha real se controla desde script.js. -->
   <dialog class="anniversary-dialog" id="anniversary-dialog" aria-labelledby="anniversary-title">
     <p class="anniversary-eyebrow">un mes más de nosotros</p>
     <h2 id="anniversary-title">Es hoy, es hoy</h2>
@@ -130,6 +140,7 @@
     <a class="anniversary-action" id="anniversary-letters-link" href="#cartas">Ir a cartas a ver <span aria-hidden="true">↗</span></a>
   </dialog>
 
+  <!-- Lector de cartas: muestra el mensaje seleccionado en una ventana modal. -->
   <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="dialog-title">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar carta">×</button>
     <p class="eyebrow">primer carta para mi ojitos lindos</p>
@@ -138,6 +149,7 @@
     <p class="dialog-signature" id="dialog-signature"></p>
   </dialog>
 
+  <!-- Visor de fotos: presenta la imagen seleccionada a mayor tamaño. -->
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Fotografía ampliada">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar fotografía">×</button>
     <img id="photo-dialog-image" alt="" decoding="async">

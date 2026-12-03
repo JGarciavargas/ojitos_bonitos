@@ -1,3 +1,4 @@
+/* Cartas publicadas que se muestran al abrir la página. */
 const initialLetters = [
   {
     id: "carta-inicial",
@@ -8,6 +9,7 @@ const initialLetters = [
   }
 ];
 
+/* Fotos y textos que forman la galería. */
 const memories = [
   { image: "IMG/foto_1.jpeg", title: "mi dia favorito", detail: "De esos que quiero repetir" },
   { image: "IMG/foto_2.jpeg", title: "Nuestra primera fiesta", detail: "no olvidare lo espontaneo que fue jaja" },
@@ -16,6 +18,10 @@ const memories = [
   { image: "IMG/foto_5.jpeg", title: "un recuerdo especial", detail: "jaja las caras ame" }
 ];
 
+/* Vista previa: cambia a true para mostrar el aviso sin modificar el calendario. */
+const PREVIEW_ANNIVERSARY_BANNER = false;
+
+/* Configuración compartida por el formulario y sus ventanas. */
 const whatsappNumber = "524793457847";
 const adminEmail = "thesilvergaming1204@gmail.com";
 const form = document.getElementById("letter-form");
@@ -27,10 +33,12 @@ const photoDialog = document.getElementById("photo-dialog");
 const anniversaryDialog = document.getElementById("anniversary-dialog");
 const anniversaryCountdown = document.getElementById("anniversary-countdown");
 const anniversaryLettersLink = document.getElementById("anniversary-letters-link");
+/* Inicio de la relación: marca desde cuándo cuentan los aniversarios mensuales. */
 const relationshipStartDate = new Date(2026, 10, 5);
 const fallbackImage = new URL("IMG/z_default_image.jpeg", document.baseURI).href;
 let promptedAnniversaryDate = "";
 
+/* Selector de tema: mantiene sincronizados el fondo, el botón y el color del navegador. */
 document.querySelectorAll("[data-mode-choice]").forEach((button) => {
   button.addEventListener("click", () => {
     const mode = button.dataset.modeChoice;
@@ -45,11 +53,13 @@ document.querySelectorAll("[data-mode-choice]").forEach((button) => {
   });
 });
 
+/* Estado del formulario: comunica confirmaciones y errores de envío. */
 function showStatus(message, isError = false) {
   formStatus.textContent = message;
   formStatus.classList.toggle("is-error", isError);
 }
 
+/* Galería: crea tarjetas accesibles, con carga diferida y visor de fotos. */
 function createMemoryCard(memory, index) {
   const article = document.createElement("article");
   article.className = "memory-card";
@@ -93,6 +103,7 @@ function createMemoryCard(memory, index) {
   return article;
 }
 
+/* Visor de cartas: rellena el diálogo con el contenido seleccionado. */
 function openLetter(letter) {
   document.getElementById("dialog-title").textContent = letter.title;
   document.getElementById("dialog-copy").textContent = letter.message;
@@ -102,6 +113,7 @@ function openLetter(letter) {
   letterDialog.showModal();
 }
 
+/* Lista de cartas: prepara la tarjeta y la fecha que ve cada persona. */
 function createLetterCard(letter) {
   const article = document.createElement("article");
   article.className = "letter-card";
@@ -136,6 +148,7 @@ function createLetterCard(letter) {
   return article;
 }
 
+/* Publicación visible: dibuja las cartas iniciales y actualiza su contador. */
 function renderLetters() {
   const list = document.getElementById("letter-list");
   const letters = initialLetters;
@@ -145,6 +158,7 @@ function renderLetters() {
     letters.length === 1 ? "carta publicada" : "cartas publicadas";
 }
 
+/* Formulario: recoge y normaliza los datos antes de enviarlos. */
 function getFormValues() {
   const data = new FormData(form);
   return {
@@ -154,6 +168,7 @@ function getFormValues() {
   };
 }
 
+/* Aniversario: calcula la fecha siguiente y el texto de la cuenta regresiva. */
 function getDateKey(date) {
   return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 }
@@ -186,12 +201,16 @@ function updateAnniversaryStatus() {
       : `Faltan ${daysUntilAnniversary} días para nuestro siguiente mes`;
 
   const todayKey = getDateKey(today);
-  if (isAnniversaryDay && promptedAnniversaryDate !== todayKey) {
+  if (
+    (isAnniversaryDay || PREVIEW_ANNIVERSARY_BANNER) &&
+    promptedAnniversaryDate !== todayKey
+  ) {
     promptedAnniversaryDate = todayKey;
     anniversaryDialog.showModal();
   }
 }
 
+/* Actualización diaria: recalcula el contador al comenzar cada día local. */
 function scheduleAnniversaryStatusUpdate() {
   const now = new Date();
   const nextMidnight = new Date(
@@ -206,17 +225,21 @@ function scheduleAnniversaryStatusUpdate() {
   }, nextMidnight.getTime() - now.getTime() + 50);
 }
 
+/* Carga inicial: dibuja la galería y las cartas publicadas. */
 document.getElementById("gallery-grid").append(...memories.map(createMemoryCard));
 renderLetters();
 
+/* Contador del mensaje: refleja cuántos caracteres se han escrito. */
 messageInput.addEventListener("input", () => {
   messageCount.textContent = `${messageInput.value.length} / 2000`;
 });
 
+/* Envío nativo: evita recargar la página al pulsar Enter en el formulario. */
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 });
 
+/* Envío por WhatsApp: valida el texto y abre un mensaje listo para compartir. */
 document.getElementById("send-whatsapp").addEventListener("click", () => {
   if (!form.reportValidity()) return;
 
@@ -238,6 +261,7 @@ document.getElementById("send-whatsapp").addEventListener("click", () => {
   showStatus("WhatsApp se abrió con tu carta lista para enviar.");
 });
 
+/* Envío por correo: prepara un borrador para proponer una carta. */
 document.getElementById("send-email").addEventListener("click", () => {
   if (!form.reportValidity()) return;
 
@@ -259,6 +283,7 @@ document.getElementById("send-email").addEventListener("click", () => {
   showStatus("Se preparó el correo. Revísalo y pulsa Enviar en tu aplicación de correo.");
 });
 
+/* Cierre de ventanas: permite salir con los botones, el fondo o el enlace del aviso. */
 document.querySelectorAll("[data-close-dialog]").forEach((button) => {
   button.addEventListener("click", () => button.closest("dialog").close());
 });
@@ -271,5 +296,6 @@ document.querySelectorAll("[data-close-dialog]").forEach((button) => {
 
 anniversaryLettersLink.addEventListener("click", () => anniversaryDialog.close());
 
+/* Arranque del contador: muestra el estado actual y programa el siguiente cambio diario. */
 updateAnniversaryStatus();
 scheduleAnniversaryStatusUpdate();

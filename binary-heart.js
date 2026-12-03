@@ -1,7 +1,9 @@
+/* Fondo binario: prepara el lienzo que dibuja el corazón en modo amor. */
 const canvas = document.getElementById("binary-heart-bg");
 const context = canvas?.getContext("2d", { alpha: false });
 
 if (canvas && context) {
+  /* Apariencia y ritmo: controla tamaño, color y velocidad de los dígitos. */
   const config = {
     fontSize: 17,
     changeProbability: 0.08,
@@ -24,6 +26,7 @@ if (canvas && context) {
   let animationFrameId = 0;
   let gridInitialized = false;
 
+  /* Silueta del corazón: decide qué celdas se pintan de rojo. */
   function isInsideHeart(column, row) {
     const scale = Math.min(columns * characterWidth, rows * characterHeight) * config.heartScale;
     const x = ((column - columns / 2) * characterWidth) / scale;
@@ -32,6 +35,7 @@ if (canvas && context) {
     return curve * curve * curve - x * x * y * y * y <= 0;
   }
 
+  /* Cuadrícula: adapta el lienzo a la ventana y genera sus dígitos iniciales. */
   function initializeGrid() {
     pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
     viewportWidth = window.innerWidth;
@@ -60,6 +64,7 @@ if (canvas && context) {
     draw();
   }
 
+  /* Dibujo: pinta la cuadrícula y actualiza solo los dígitos que cambian. */
   function drawCell(row, column) {
     const x = column * characterWidth;
     const y = row * characterHeight;
@@ -82,6 +87,7 @@ if (canvas && context) {
     }
   }
 
+  /* Animación: cambia dígitos de forma gradual según el ritmo configurado. */
   function animate(time) {
     if (time - lastFrameTime >= 1000 / config.fps) {
       lastFrameTime = time;
@@ -97,6 +103,7 @@ if (canvas && context) {
     animationFrameId = window.requestAnimationFrame(animate);
   }
 
+  /* Sincronización: pausa la animación si el tema, la pestaña o el sistema lo piden. */
   function syncAnimation() {
     window.cancelAnimationFrame(animationFrameId);
     animationFrameId = 0;
@@ -106,6 +113,7 @@ if (canvas && context) {
     }
   }
 
+  /* Tema: muestra o esconde el lienzo según el modo seleccionado. */
   function syncMode() {
     canvas.hidden = document.body.dataset.mode !== "amor";
     if (canvas.hidden) {
@@ -119,6 +127,7 @@ if (canvas && context) {
     syncAnimation();
   }
 
+  /* Eventos de ventana: recalcula el fondo al redimensionar o cambiar preferencias. */
   window.addEventListener("resize", () => {
     if (!canvas.hidden) initializeGrid();
   });

@@ -1,5 +1,7 @@
+/* Tipografía compartida: carga las fuentes del sitio y sus alternativas locales. */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
 
+/* Paleta del sitio: concentra colores y fuentes de ambos modos. */
 :root {
   color-scheme: light;
   --ink: #2e3934;
@@ -30,6 +32,7 @@ body[data-mode="amor"] {
   box-sizing: border-box;
 }
 
+/* Base visual: normaliza controles, scroll y colores generales de la página. */
 [hidden] {
   display: none !important;
 }
@@ -58,6 +61,7 @@ body {
   pointer-events: none;
 }
 
+/* Cuenta regresiva: deja visible la fecha próxima sin alterar el flujo del contenido. */
 .anniversary-countdown {
   position: fixed;
   z-index: 6;
@@ -83,6 +87,7 @@ body {
   font-size: 15px;
 }
 
+/* Fondo del tema oscuro: acompaña el corazón binario del modo amor. */
 body[data-mode="amor"] {
   background: #050505;
 }
@@ -115,6 +120,7 @@ textarea:focus-visible {
   margin-inline: auto;
 }
 
+/* Encabezado: organiza la marca, los enlaces y el selector de tema. */
 .site-header {
   position: sticky;
   z-index: 5;
@@ -216,6 +222,7 @@ body[data-mode="amor"] .back-to-top {
   color: var(--rose-dark);
 }
 
+/* Portada: presenta el mensaje principal y la fotografía destacada. */
 .hero {
   position: relative;
   display: grid;
@@ -433,6 +440,7 @@ body[data-mode="amor"] .love-flower {
   }
 }
 
+/* Fotografía destacada: conserva el marco y el recorte de la imagen principal. */
 .hero-photo {
   position: relative;
   width: 100%;
@@ -492,10 +500,12 @@ body[data-mode="amor"] .love-flower {
   font-size: 32px;
 }
 
+/* Galería: distribuye los recuerdos en una cuadrícula adaptable. */
 .gallery-section {
   padding-block: 24px 100px;
 }
 
+/* Modo amor: tiñe la zona de cartas con la paleta oscura. */
 body[data-mode="amor"] .letters-section {
   background: linear-gradient(125deg, rgba(55, 17, 41, 0.9), rgba(29, 18, 43, 0.9) 55%, rgba(57, 19, 39, 0.9));
 }
@@ -637,6 +647,7 @@ body[data-mode="amor"] .letter-form textarea {
   font-size: 18px;
 }
 
+/* Cartas: da estilo al contador y a las cartas que se pueden abrir. */
 .letters-section {
   padding-block: 88px;
   background: #f0e5df;
@@ -776,6 +787,7 @@ body[data-mode="amor"] .letter-icon {
   font-size: 18px;
 }
 
+/* Formulario: organiza los campos para enviar una carta. */
 .write-section {
   display: grid;
   grid-template-columns: 0.75fr 1fr;
@@ -932,6 +944,7 @@ body[data-mode="amor"] .form-status.is-error {
   color: #ff9aaf;
 }
 
+/* Pie de página: muestra navegación y cierre del sitio. */
 .site-footer {
   display: flex;
   min-height: 88px;
@@ -958,6 +971,7 @@ body[data-mode="amor"] .site-footer > p {
   color: #c4b8bd;
 }
 
+/* Diálogos: controla el aviso mensual, las cartas y las fotos ampliadas. */
 .letter-dialog,
 .photo-dialog {
   position: fixed;
@@ -1134,6 +1148,7 @@ body[data-mode="amor"] .photo-dialog p {
   color: #e4d8dc;
 }
 
+/* Diseño adaptable: reorganiza navegación, tarjetas y contador en móvil. */
 @media (max-width: 760px) {
   .page-width {
     width: min(100% - 40px, 560px);
@@ -1352,6 +1367,7 @@ body[data-mode="amor"] .photo-dialog p {
   }
 }
 
+/* Accesibilidad: reduce desplazamientos y animaciones si así lo pide el sistema. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
